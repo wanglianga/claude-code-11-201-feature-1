@@ -8,6 +8,7 @@ import {
   type Bar,
   type EditionId,
 } from './engine';
+import { ReviewZone } from './ReviewZone';
 
 const labels = ['连奏', '轻收', '保持', '点奏'];
 const TARGET_BARS = Array.from({ length: 96 }, (_, i) => i + 1);
@@ -293,6 +294,8 @@ export default function App() {
           />
         ))}
       </div>
+
+      <ReviewZone score={editions.A} />
 
       <section
         id="checklist-panel"

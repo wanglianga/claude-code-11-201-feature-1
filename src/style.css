@@ -351,3 +351,136 @@ select:disabled {
   font-size: 12px;
   color: #66708a;
 }
+
+/* —— 反复段核对区 —— */
+.review-zone {
+  margin-top: 14px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 10px 12px 12px;
+}
+
+.rv-head-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.rv-head-bar h2 {
+  font-size: 15px;
+}
+
+#review-open,
+#review-close {
+  margin-left: auto;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+#review-open:hover:not(:disabled),
+#review-close:hover {
+  background: #11564f;
+  color: #fff;
+}
+
+.rv-pending {
+  margin: 0;
+  font-size: 12.5px;
+  color: #55607a;
+}
+
+.rv-cursor {
+  display: block;
+  background: var(--accent-soft);
+  border-left: 4px solid var(--accent);
+  border-radius: 4px;
+  padding: 6px 12px;
+  font-weight: 700;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.rv-cards {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-content: flex-start;
+  min-height: 132px;
+  outline: none;
+}
+
+.rv-cards:focus-visible {
+  outline: 2px dashed var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.rv-card {
+  width: 124px;
+  min-height: 124px;
+  padding: 4px 6px 6px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #fff;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-weight: 400;
+}
+
+.rv-card[hidden] {
+  display: none;
+}
+
+.rv-card[data-current='true'] {
+  outline: 3px solid var(--accent);
+  outline-offset: -3px;
+  background: var(--accent-soft);
+}
+
+.rv-card:focus-visible {
+  outline: 3px solid var(--warn);
+  outline-offset: -3px;
+}
+
+.rv-head {
+  font-size: 12.5px;
+  color: #33405a;
+}
+
+.rv-expr {
+  font-size: 11px;
+  color: #66708a;
+}
+
+.rv-card .staff {
+  width: 110px;
+  height: 51px;
+}
+
+.rv-mark {
+  align-self: flex-start;
+  font-size: 11px;
+  line-height: 1;
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: #e6eaf1;
+  color: #4a5568;
+  font-weight: 700;
+}
+
+.rv-mark.on {
+  background: var(--miss);
+  color: #fff;
+}
+
+.rv-hint {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: #66708a;
+}

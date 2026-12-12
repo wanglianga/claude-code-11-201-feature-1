@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T04:33:35.359Z",
+  "generatedAt": "2026-12-12T06:14:30.464Z",
   "appUrl": "http://127.0.0.1:4173/",
   "browser": "Playwright Chromium (headless), viewport 800x680, CPU throttling x4",
   "blockMs": 420,
@@ -23,42 +23,42 @@
           "beat": 64,
           "bar": 17,
           "b": 1,
-          "t": 960.0000000000009,
+          "t": 960,
           "kind": "advance"
         },
         {
           "beat": 65,
           "bar": 17,
           "b": 2,
-          "t": 1199.9999999999995,
+          "t": 1199.9999999999989,
           "kind": "advance"
         },
         {
           "beat": 66,
           "bar": 17,
           "b": 3,
-          "t": 1439.999999999999,
+          "t": 1439.9999999999984,
           "kind": "advance"
         },
         {
           "beat": 67,
           "bar": 17,
           "b": 4,
-          "t": 1679.999999999999,
+          "t": 1679.9999999999982,
           "kind": "advance"
         },
         {
           "beat": 68,
           "bar": 18,
           "b": 1,
-          "t": 1920.0000000000005,
+          "t": 1919.9999999999982,
           "kind": "advance"
         },
         {
           "beat": 69,
           "bar": 18,
           "b": 2,
-          "t": 2159.9999999999995,
+          "t": 2159.999999999998,
           "kind": "advance"
         },
         {
@@ -72,14 +72,14 @@
           "beat": 71,
           "bar": 18,
           "b": 4,
-          "t": 2639.999999999999,
+          "t": 2639.999999999998,
           "kind": "advance"
         },
         {
           "beat": 72,
           "bar": 19,
           "b": 1,
-          "t": 2880,
+          "t": 2879.9999999999986,
           "kind": "advance"
         },
         {
@@ -93,35 +93,35 @@
           "beat": 74,
           "bar": 19,
           "b": 3,
-          "t": 3359.999999999999,
+          "t": 3359.9999999999977,
           "kind": "advance"
         },
         {
           "beat": 75,
           "bar": 19,
           "b": 4,
-          "t": 3600,
+          "t": 3599.999999999998,
           "kind": "advance"
         },
         {
           "beat": 76,
           "bar": 20,
           "b": 1,
-          "t": 3839.999999999999,
+          "t": 3839.999999999998,
           "kind": "advance"
         },
         {
           "beat": 77,
           "bar": 20,
           "b": 2,
-          "t": 4080,
+          "t": 4079.999999999998,
           "kind": "advance"
         },
         {
           "beat": 78,
           "bar": 20,
           "b": 3,
-          "t": 4319.999999999999,
+          "t": 4319.999999999998,
           "kind": "advance"
         },
         {
@@ -135,56 +135,56 @@
           "beat": 80,
           "bar": 21,
           "b": 1,
-          "t": 4800,
+          "t": 4799.999999999999,
           "kind": "advance"
         },
         {
           "beat": 81,
           "bar": 21,
           "b": 2,
-          "t": 5039.999999999999,
+          "t": 5040.000000000001,
           "kind": "advance"
         },
         {
           "beat": 82,
           "bar": 21,
           "b": 3,
-          "t": 5280,
+          "t": 5280.000000000002,
           "kind": "advance"
         },
         {
           "beat": 83,
           "bar": 21,
           "b": 4,
-          "t": 5520,
+          "t": 5520.000000000002,
           "kind": "advance"
         },
         {
           "beat": 84,
           "bar": 22,
           "b": 1,
-          "t": 5759.999999999999,
+          "t": 5760.000000000002,
           "kind": "advance"
         },
         {
           "beat": 85,
           "bar": 22,
           "b": 2,
-          "t": 5999.999999999998,
+          "t": 6000.000000000002,
           "kind": "advance"
         },
         {
           "beat": 86,
           "bar": 22,
           "b": 3,
-          "t": 6239.999999999999,
+          "t": 6240.000000000002,
           "kind": "advance"
         },
         {
           "beat": 87,
           "bar": 22,
           "b": 4,
-          "t": 6480,
+          "t": 6480.000000000001,
           "kind": "advance"
         }
       ]
@@ -198,14 +198,14 @@
     "main-before-blockPlan": {
       "offsetMs": -80,
       "durationMs": 420,
-      "armWall": 2087.39999999851,
-      "targetEndAbs": 2181.333333318433,
-      "plannedStartAbs": 2101.333333318433,
-      "delayMs": 13.933333319922895
+      "armWall": 1808.6000000014901,
+      "targetEndAbs": 1942.7333333392949,
+      "plannedStartAbs": 1862.7333333392949,
+      "delayMs": 54.13333333780474
     },
     "main-before-blockActual": {
-      "startAbs": 2101.5999999940395,
-      "endAbs": 2521.5999999940395,
+      "startAbs": 1863.2000000029802,
+      "endAbs": 2283.2000000029802,
       "durationMs": 420,
       "actualDurationMs": 420
     },
@@ -231,7 +231,7 @@
       "rowCount": 5,
       "lastBeatDom": 64,
       "lastBeatEngine": 64,
-      "pnow": 2573.2999999970198,
+      "pnow": 2314.89999999851,
       "nodeMs": 5
     },
     "main-before-actionLog": [
@@ -239,108 +239,108 @@
         "label": "select-target-16",
         "selector": "#target",
         "value": "16",
-        "nodeBefore": 1797049997818,
-        "nodeAfter": 1797049997907
+        "nodeBefore": 1797056054188,
+        "nodeAfter": 1797056054246
       },
       {
         "label": "idle-seek-16",
         "selector": "#seek",
-        "nodeBefore": 1797049997907,
-        "nodeAfter": 1797049997978
+        "nodeBefore": 1797056054246,
+        "nodeAfter": 1797056054304
       },
       {
         "label": "start-bar16-@240",
         "selector": "#transport",
-        "nodeBefore": 1797049997982,
-        "nodeAfter": 1797049998041
+        "nodeBefore": 1797056054306,
+        "nodeAfter": 1797056054355
       },
       {
         "label": "pause-~650",
         "selector": "#transport",
-        "nodeBefore": 1797049998691,
-        "nodeAfter": 1797049998750
+        "nodeBefore": 1797056055006,
+        "nodeAfter": 1797056055048
       },
       {
         "label": "resume-~320",
         "selector": "#transport",
-        "nodeBefore": 1797049999071,
-        "nodeAfter": 1797049999116
+        "nodeBefore": 1797056055368,
+        "nodeAfter": 1797056055399
       },
       {
         "label": "period-400",
         "selector": "#period",
         "value": "400",
-        "nodeBefore": 1797049999276,
-        "nodeAfter": 1797049999292
+        "nodeBefore": 1797056055559,
+        "nodeAfter": 1797056055571
       },
       {
         "label": "open-checklist-at-recovery",
-        "nodeBefore": 1797049999734,
-        "nodeAfter": 1797049999781,
+        "nodeBefore": 1797056056052,
+        "nodeAfter": 1797056056078,
         "via": "evaluate-click"
       },
       {
         "label": "switch-edition-B",
         "selector": "#edition",
         "value": "B",
-        "nodeBefore": 1797049999896,
-        "nodeAfter": 1797049999917
+        "nodeBefore": 1797056056161,
+        "nodeAfter": 1797056056174
       },
       {
         "label": "select-target-70",
         "selector": "#target",
         "value": "70",
-        "nodeBefore": 1797049999917,
-        "nodeAfter": 1797049999941
+        "nodeBefore": 1797056056174,
+        "nodeAfter": 1797056056191
       },
       {
         "label": "seek-bar70",
         "selector": "#seek",
-        "nodeBefore": 1797049999941,
-        "nodeAfter": 1797050000039
+        "nodeBefore": 1797056056191,
+        "nodeAfter": 1797056056254
       },
       {
         "label": "period-160",
         "selector": "#period",
         "value": "160",
-        "nodeBefore": 1797050000179,
-        "nodeAfter": 1797050000197
+        "nodeBefore": 1797056056394,
+        "nodeAfter": 1797056056405
       },
       {
         "label": "final-pause",
         "selector": "#transport",
-        "nodeBefore": 1797050000808,
-        "nodeAfter": 1797050000843
+        "nodeBefore": 1797056057017,
+        "nodeAfter": 1797056057064
       }
     ],
     "main-before-maxRecordTimeErrMs": 0,
     "main-before-placement": {
       "offsetSpec": -80,
-      "targetEndAbs": 2181.333333318433,
-      "blockStart": 2101.5999999940395,
-      "blockEnd": 2521.5999999940395,
-      "placementErrMs": 0.3,
+      "targetEndAbs": 1942.733333339292,
+      "blockStart": 1863.2000000029802,
+      "blockEnd": 2283.2000000029802,
+      "placementErrMs": 0.5,
       "actualDuration": 420
     },
     "main-before-expectedAtBlockEnd": {
-      "pos": 64.85066666668902,
+      "pos": 64.85116666665922,
       "beat": 64,
       "bar": 17,
       "beatInBar": 1
     },
-    "main-before-recoveryFrameLatencyMs": 19.3,
-    "main-before-checklistReadyLatencyMs": 22.9,
-    "main-before-openOpLagMs": 43.3,
+    "main-before-recoveryFrameLatencyMs": 10,
+    "main-before-checklistReadyLatencyMs": 11.6,
+    "main-before-openOpLagMs": 24.4,
     "main-before-atOpen": {
-      "pos": 64.95891666670019,
+      "pos": 64.9121666666555,
       "beat": 64,
       "bar": 17,
       "beatInBar": 1
     },
-    "main-before-openBeatCheckableLatencyMs": 22.9,
+    "main-before-openBeatCheckableLatencyMs": 11.6,
     "main-before-highlightLagMs": {
-      "maxLate": 43.9,
-      "maxEarly": 8.7
+      "maxLate": 13.5,
+      "maxEarly": 5.4
     },
     "main-before-callbackBudget": {
       "N": 11,
@@ -352,16 +352,16 @@
     "main-after-blockPlan": {
       "offsetMs": 80,
       "durationMs": 420,
-      "armWall": 2005,
-      "targetEndAbs": 2096.9333333323375,
-      "plannedStartAbs": 2176.9333333323375,
-      "delayMs": 171.9333333323375
+      "armWall": 1797.3999999985099,
+      "targetEndAbs": 1930.5999999865885,
+      "plannedStartAbs": 2010.5999999865885,
+      "delayMs": 213.19999998807862
     },
     "main-after-blockActual": {
-      "startAbs": 2177.7999999970198,
-      "endAbs": 2597.89999999851,
+      "startAbs": 2011.3999999985099,
+      "endAbs": 2431.39999999851,
       "durationMs": 420,
-      "actualDurationMs": 420.1000000014901
+      "actualDurationMs": 420
     },
     "main-after-recordCount": 11,
     "main-after-vtDelta": {
@@ -385,116 +385,116 @@
       "rowCount": 6,
       "lastBeatDom": 65,
       "lastBeatEngine": 65,
-      "pnow": 2645.5,
-      "nodeMs": 29
+      "pnow": 2453.5999999940395,
+      "nodeMs": 6
     },
     "main-after-actionLog": [
       {
         "label": "select-target-16",
         "selector": "#target",
         "value": "16",
-        "nodeBefore": 1797050001666,
-        "nodeAfter": 1797050001755
+        "nodeBefore": 1797056057693,
+        "nodeAfter": 1797056057748
       },
       {
         "label": "idle-seek-16",
         "selector": "#seek",
-        "nodeBefore": 1797050001755,
-        "nodeAfter": 1797050001821
+        "nodeBefore": 1797056057748,
+        "nodeAfter": 1797056057804
       },
       {
         "label": "start-bar16-@240",
         "selector": "#transport",
-        "nodeBefore": 1797050001824,
-        "nodeAfter": 1797050001873
+        "nodeBefore": 1797056057806,
+        "nodeAfter": 1797056057855
       },
       {
         "label": "pause-~650",
         "selector": "#transport",
-        "nodeBefore": 1797050002523,
-        "nodeAfter": 1797050002581
+        "nodeBefore": 1797056058505,
+        "nodeAfter": 1797056058546
       },
       {
         "label": "resume-~320",
         "selector": "#transport",
-        "nodeBefore": 1797050002902,
-        "nodeAfter": 1797050002949
+        "nodeBefore": 1797056058867,
+        "nodeAfter": 1797056058897
       },
       {
         "label": "period-400",
         "selector": "#period",
         "value": "400",
-        "nodeBefore": 1797050003109,
-        "nodeAfter": 1797050003125
+        "nodeBefore": 1797056059057,
+        "nodeAfter": 1797056059072
       },
       {
         "label": "open-checklist-at-recovery",
-        "nodeBefore": 1797050003726,
-        "nodeAfter": 1797050003743,
+        "nodeBefore": 1797056059712,
+        "nodeAfter": 1797056059727,
         "via": "evaluate-click"
       },
       {
         "label": "switch-edition-B",
         "selector": "#edition",
         "value": "B",
-        "nodeBefore": 1797050003841,
-        "nodeAfter": 1797050003858
+        "nodeBefore": 1797056059792,
+        "nodeAfter": 1797056059803
       },
       {
         "label": "select-target-70",
         "selector": "#target",
         "value": "70",
-        "nodeBefore": 1797050003858,
-        "nodeAfter": 1797050003874
+        "nodeBefore": 1797056059803,
+        "nodeAfter": 1797056059815
       },
       {
         "label": "seek-bar70",
         "selector": "#seek",
-        "nodeBefore": 1797050003874,
-        "nodeAfter": 1797050003960
+        "nodeBefore": 1797056059815,
+        "nodeAfter": 1797056059888
       },
       {
         "label": "period-160",
         "selector": "#period",
         "value": "160",
-        "nodeBefore": 1797050004100,
-        "nodeAfter": 1797050004116
+        "nodeBefore": 1797056060028,
+        "nodeAfter": 1797056060038
       },
       {
         "label": "final-pause",
         "selector": "#transport",
-        "nodeBefore": 1797050004727,
-        "nodeAfter": 1797050004773
+        "nodeBefore": 1797056060649,
+        "nodeAfter": 1797056060703
       }
     ],
     "main-after-maxRecordTimeErrMs": 0,
     "main-after-placement": {
       "offsetSpec": 80,
-      "targetEndAbs": 2096.93333333234,
-      "blockStart": 2177.7999999970198,
-      "blockEnd": 2597.89999999851,
-      "placementErrMs": 0.9,
-      "actualDuration": 420.1000000014901
+      "targetEndAbs": 1930.5999999865885,
+      "blockStart": 2011.3999999985099,
+      "blockEnd": 2431.39999999851,
+      "placementErrMs": 0.8,
+      "actualDuration": 420
     },
     "main-after-expectedAtBlockEnd": {
-      "pos": 65.25241666666543,
+      "pos": 65.25200000002981,
       "beat": 65,
       "bar": 17,
       "beatInBar": 2
     },
-    "main-after-recoveryFrameLatencyMs": 6,
-    "main-after-checklistReadyLatencyMs": 7.1,
-    "main-after-openOpLagMs": 15.2,
+    "main-after-recoveryFrameLatencyMs": 8.7,
+    "main-after-checklistReadyLatencyMs": 8.8,
+    "main-after-openOpLagMs": 14.3,
     "main-after-atOpen": {
-      "pos": 65.29041666667287,
+      "pos": 65.28775000002236,
       "beat": 65,
       "bar": 17,
       "beatInBar": 2
     },
-    "main-after-openBeatCheckableLatencyMs": 7.1,
+    "main-after-openBeatCheckableLatencyMs": 8.8,
     "main-after-highlightLagMs": {
-      "maxLate": 18.2,
-      "maxEarly": 5.8
+      "maxLate": 14.6,
+      "maxEarly": 4.3
     },
     "main-after-callbackBudget": {
       "N": 11,
@@ -524,42 +524,42 @@
         "beat": 64,
         "bar": 17,
         "b": 1,
-        "t": 960.0000000000009,
+        "t": 960,
         "kind": "advance"
       },
       {
         "beat": 65,
         "bar": 17,
         "b": 2,
-        "t": 1199.9999999999995,
+        "t": 1199.9999999999989,
         "kind": "advance"
       },
       {
         "beat": 66,
         "bar": 17,
         "b": 3,
-        "t": 1439.999999999999,
+        "t": 1439.9999999999984,
         "kind": "advance"
       },
       {
         "beat": 67,
         "bar": 17,
         "b": 4,
-        "t": 1679.999999999999,
+        "t": 1679.9999999999982,
         "kind": "advance"
       },
       {
         "beat": 68,
         "bar": 18,
         "b": 1,
-        "t": 1920.0000000000005,
+        "t": 1919.9999999999982,
         "kind": "advance"
       },
       {
         "beat": 69,
         "bar": 18,
         "b": 2,
-        "t": 2159.9999999999995,
+        "t": 2159.999999999998,
         "kind": "advance"
       },
       {
@@ -573,14 +573,14 @@
         "beat": 71,
         "bar": 18,
         "b": 4,
-        "t": 2639.999999999999,
+        "t": 2639.999999999998,
         "kind": "advance"
       },
       {
         "beat": 72,
         "bar": 19,
         "b": 1,
-        "t": 2880,
+        "t": 2879.9999999999986,
         "kind": "advance"
       },
       {
@@ -594,35 +594,35 @@
         "beat": 74,
         "bar": 19,
         "b": 3,
-        "t": 3359.999999999999,
+        "t": 3359.9999999999977,
         "kind": "advance"
       },
       {
         "beat": 75,
         "bar": 19,
         "b": 4,
-        "t": 3600,
+        "t": 3599.999999999998,
         "kind": "advance"
       },
       {
         "beat": 76,
         "bar": 20,
         "b": 1,
-        "t": 3839.999999999999,
+        "t": 3839.999999999998,
         "kind": "advance"
       },
       {
         "beat": 77,
         "bar": 20,
         "b": 2,
-        "t": 4080,
+        "t": 4079.999999999998,
         "kind": "advance"
       },
       {
         "beat": 78,
         "bar": 20,
         "b": 3,
-        "t": 4319.999999999999,
+        "t": 4319.999999999998,
         "kind": "advance"
       },
       {
@@ -636,56 +636,56 @@
         "beat": 80,
         "bar": 21,
         "b": 1,
-        "t": 4800,
+        "t": 4799.999999999999,
         "kind": "advance"
       },
       {
         "beat": 81,
         "bar": 21,
         "b": 2,
-        "t": 5039.999999999999,
+        "t": 5040.000000000001,
         "kind": "advance"
       },
       {
         "beat": 82,
         "bar": 21,
         "b": 3,
-        "t": 5280,
+        "t": 5280.000000000002,
         "kind": "advance"
       },
       {
         "beat": 83,
         "bar": 21,
         "b": 4,
-        "t": 5520,
+        "t": 5520.000000000002,
         "kind": "advance"
       },
       {
         "beat": 84,
         "bar": 22,
         "b": 1,
-        "t": 5759.999999999999,
+        "t": 5760.000000000002,
         "kind": "advance"
       },
       {
         "beat": 85,
         "bar": 22,
         "b": 2,
-        "t": 5999.999999999998,
+        "t": 6000.000000000002,
         "kind": "advance"
       },
       {
         "beat": 86,
         "bar": 22,
         "b": 3,
-        "t": 6239.999999999999,
+        "t": 6240.000000000002,
         "kind": "advance"
       },
       {
         "beat": 87,
         "bar": 22,
         "b": 4,
-        "t": 6480,
+        "t": 6480.000000000001,
         "kind": "advance"
       }
     ],
@@ -857,18 +857,18 @@
       "name": "ops 操作序列完整",
       "pass": true,
       "detail": [
-        "start@811",
-        "pause@1525",
-        "resume@1894",
-        "period@2079",
-        "block-arm@2087",
-        "block-start@2102",
-        "block-end@2522",
-        "checklist-open@2565",
-        "edition@2703",
-        "seek@2783",
-        "period@2983",
-        "pause@3623"
+        "start@575",
+        "pause@1275",
+        "resume@1626",
+        "period@1801",
+        "block-arm@1809",
+        "block-start@1863",
+        "block-end@2283",
+        "checklist-open@2308",
+        "edition@2405",
+        "seek@2461",
+        "period@2636",
+        "pause@3292"
       ]
     },
     {
@@ -890,8 +890,8 @@
       "name": "存在 420ms 阻塞区间记录",
       "pass": true,
       "detail": {
-        "startAbs": 2101.5999999940395,
-        "endAbs": 2521.5999999940395,
+        "startAbs": 1863.2000000029802,
+        "endAbs": 2283.2000000029802,
         "durationMs": 420,
         "actualDurationMs": 420
       }
@@ -901,7 +901,7 @@
       "name": "阻塞起点相对第16小节末拍结束为 -80ms（容差 70ms）",
       "pass": true,
       "detail": {
-        "placementErr": 0.3
+        "placementErr": 0.5
       }
     },
     {
@@ -909,8 +909,8 @@
       "name": "前阻塞确实始于末拍结束之前",
       "pass": true,
       "detail": {
-        "start": 2101.5999999940395,
-        "end": 2181.333333318433
+        "start": 1863.2000000029802,
+        "end": 1942.733333339292
       }
     },
     {
@@ -920,11 +920,11 @@
       "detail": {
         "firstRecoveryFrame": {
           "beat": 64,
-          "wall": 2540.89999999851
+          "wall": 2293.2000000029802
         },
-        "frameLatency": 19.30000000447035,
+        "frameLatency": 10,
         "atEnd": {
-          "pos": 64.85066666668902,
+          "pos": 64.85116666665922,
           "beat": 64,
           "bar": 17,
           "beatInBar": 1
@@ -943,7 +943,7 @@
           "b": "1"
         },
         "atEnd": {
-          "pos": 64.85066666668902,
+          "pos": 64.85116666665922,
           "beat": 64,
           "bar": 17,
           "beatInBar": 1
@@ -958,7 +958,7 @@
         "activeBarDom": 17,
         "beatInBar": 1,
         "atEnd": {
-          "pos": 64.85066666668902,
+          "pos": 64.85116666665922,
           "beat": 64,
           "bar": 17,
           "beatInBar": 1
@@ -979,9 +979,9 @@
       "name": "阻塞解除后 120ms 内核对单已可核对到解除时最新一拍",
       "pass": true,
       "detail": {
-        "ckLatency": 22.900000005960464,
+        "ckLatency": 11.600000001490116,
         "atEnd": {
-          "pos": 64.85066666668902,
+          "pos": 64.85116666665922,
           "beat": 64,
           "bar": 17,
           "beatInBar": 1
@@ -1008,7 +1008,7 @@
           "lastBeatInBar": 1
         },
         "atOpen": {
-          "pos": 64.95891666670019,
+          "pos": 64.9121666666555,
           "beat": 64,
           "bar": 17,
           "beatInBar": 1
@@ -1020,7 +1020,7 @@
       "name": "打开时最新一拍在解除后 120ms 内可核对",
       "pass": true,
       "detail": {
-        "ckOpenLatency": 22.900000005960464,
+        "ckOpenLatency": 11.600000001490116,
         "openLastBeat": 64
       }
     },
@@ -1033,7 +1033,7 @@
         "rowCount": 5,
         "lastBeatDom": 64,
         "lastBeatEngine": 64,
-        "pnow": 2573.2999999970198,
+        "pnow": 2314.89999999851,
         "nodeMs": 5
       }
     },
@@ -1070,11 +1070,11 @@
         "beat": 280,
         "bar": 71,
         "beatInBar": 1,
-        "frac": 0.4991249999869751,
+        "frac": 0.5411250000074119,
         "period": 160,
         "edition": "B",
         "targetBar": 70,
-        "originAbs": 811.1999999955297,
+        "originAbs": 575.2000000029802,
         "recordCount": 11,
         "visibleCount": 11,
         "version": 19
@@ -1089,8 +1089,8 @@
           "beat": 276,
           "bar": 70,
           "beatInBar": 1,
-          "startAbs": 2782.5999999940395,
-          "t": 1971.3999999985099,
+          "startAbs": 2460.5,
+          "t": 1885.2999999970198,
           "kind": "seek",
           "seekSeq": 1,
           "missed": false
@@ -1107,7 +1107,7 @@
           "beat": 60,
           "bar": 16,
           "beatInBar": 1,
-          "startAbs": 811.1999999955297,
+          "startAbs": 575.2000000029802,
           "t": 0,
           "kind": "start",
           "missed": false
@@ -1131,22 +1131,22 @@
         {
           "beat": 277,
           "kind": "advance",
-          "t": 2252
+          "t": 2150
         },
         {
           "beat": 278,
           "kind": "advance",
-          "t": 2412
+          "t": 2310
         },
         {
           "beat": 279,
           "kind": "advance",
-          "t": 2572
+          "t": 2470
         },
         {
           "beat": 280,
           "kind": "advance",
-          "t": 2732
+          "t": 2630
         }
       ]
     },
@@ -1159,11 +1159,11 @@
           "beat": 276,
           "bar": 70,
           "beatInBar": 1,
-          "t": 1971.3999999985099,
+          "t": 1885.2999999970198,
           "kind": "seek",
           "seek": "1",
           "missed": "0",
-          "text": "#7第 70 小节 · 第 1 拍+1971 ms主动定位"
+          "text": "#7第 70 小节 · 第 1 拍+1885 ms主动定位"
         },
         "seekTagText": "主动定位"
       }
@@ -1236,8 +1236,8 @@
       "detail": {
         "bad": [],
         "range": {
-          "maxLate": 43.9,
-          "maxEarly": 8.7
+          "maxLate": 13.5,
+          "maxEarly": 5.4
         }
       }
     },
@@ -1280,18 +1280,18 @@
       "name": "ops 操作序列完整",
       "pass": true,
       "detail": [
-        "start@729",
-        "pause@1442",
-        "resume@1809",
-        "period@1995",
-        "block-arm@2005",
-        "block-start@2178",
-        "block-end@2598",
-        "checklist-open@2613",
-        "edition@2729",
-        "seek@2795",
-        "period@2987",
-        "pause@3640"
+        "start@565",
+        "pause@1262",
+        "resume@1612",
+        "period@1791",
+        "block-arm@1797",
+        "block-start@2011",
+        "block-end@2431",
+        "checklist-open@2446",
+        "edition@2523",
+        "seek@2582",
+        "period@2758",
+        "pause@3416"
       ]
     },
     {
@@ -1313,10 +1313,10 @@
       "name": "存在 420ms 阻塞区间记录",
       "pass": true,
       "detail": {
-        "startAbs": 2177.7999999970198,
-        "endAbs": 2597.89999999851,
+        "startAbs": 2011.3999999985099,
+        "endAbs": 2431.39999999851,
         "durationMs": 420,
-        "actualDurationMs": 420.1000000014901
+        "actualDurationMs": 420
       }
     },
     {
@@ -1324,7 +1324,7 @@
       "name": "阻塞起点相对第16小节末拍结束为 80ms（容差 70ms）",
       "pass": true,
       "detail": {
-        "placementErr": 0.9
+        "placementErr": 0.8
       }
     },
     {
@@ -1332,8 +1332,8 @@
       "name": "后阻塞确实始于末拍结束之后",
       "pass": true,
       "detail": {
-        "start": 2177.7999999970198,
-        "end": 2096.93333333234
+        "start": 2011.3999999985099,
+        "end": 1930.5999999865885
       }
     },
     {
@@ -1343,11 +1343,11 @@
       "detail": {
         "firstRecoveryFrame": {
           "beat": 65,
-          "wall": 2603.89999999851
+          "wall": 2440.0999999940395
         },
-        "frameLatency": 6,
+        "frameLatency": 8.699999995529652,
         "atEnd": {
-          "pos": 65.25241666666543,
+          "pos": 65.25200000002981,
           "beat": 65,
           "bar": 17,
           "beatInBar": 2
@@ -1366,7 +1366,7 @@
           "b": "2"
         },
         "atEnd": {
-          "pos": 65.25241666666543,
+          "pos": 65.25200000002981,
           "beat": 65,
           "bar": 17,
           "beatInBar": 2
@@ -1381,7 +1381,7 @@
         "activeBarDom": 17,
         "beatInBar": 2,
         "atEnd": {
-          "pos": 65.25241666666543,
+          "pos": 65.25200000002981,
           "beat": 65,
           "bar": 17,
           "beatInBar": 2
@@ -1402,9 +1402,9 @@
       "name": "阻塞解除后 120ms 内核对单已可核对到解除时最新一拍",
       "pass": true,
       "detail": {
-        "ckLatency": 7.100000001490116,
+        "ckLatency": 8.799999997019768,
         "atEnd": {
-          "pos": 65.25241666666543,
+          "pos": 65.25200000002981,
           "beat": 65,
           "bar": 17,
           "beatInBar": 2
@@ -1431,7 +1431,7 @@
           "lastBeatInBar": 2
         },
         "atOpen": {
-          "pos": 65.29041666667287,
+          "pos": 65.28775000002236,
           "beat": 65,
           "bar": 17,
           "beatInBar": 2
@@ -1443,7 +1443,7 @@
       "name": "打开时最新一拍在解除后 120ms 内可核对",
       "pass": true,
       "detail": {
-        "ckOpenLatency": 7.100000001490116,
+        "ckOpenLatency": 8.799999997019768,
         "openLastBeat": 65
       }
     },
@@ -1456,8 +1456,8 @@
         "rowCount": 6,
         "lastBeatDom": 65,
         "lastBeatEngine": 65,
-        "pnow": 2645.5,
-        "nodeMs": 29
+        "pnow": 2453.5999999940395,
+        "nodeMs": 6
       }
     },
     {
@@ -1493,11 +1493,11 @@
         "beat": 280,
         "bar": 71,
         "beatInBar": 1,
-        "frac": 0.5632499999832703,
+        "frac": 0.5495000000298091,
         "period": 160,
         "edition": "B",
         "targetBar": 70,
-        "originAbs": 729,
+        "originAbs": 564.5999999940395,
         "recordCount": 11,
         "visibleCount": 11,
         "version": 19
@@ -1512,8 +1512,8 @@
           "beat": 276,
           "bar": 70,
           "beatInBar": 1,
-          "startAbs": 2794.7999999970198,
-          "t": 2065.7999999970198,
+          "startAbs": 2581.7999999970198,
+          "t": 2017.2000000029802,
           "kind": "seek",
           "seekSeq": 1,
           "missed": false
@@ -1530,7 +1530,7 @@
           "beat": 60,
           "bar": 16,
           "beatInBar": 1,
-          "startAbs": 729,
+          "startAbs": 564.5999999940395,
           "t": 0,
           "kind": "start",
           "missed": false
@@ -1554,22 +1554,22 @@
         {
           "beat": 277,
           "kind": "advance",
-          "t": 2341
+          "t": 2283
         },
         {
           "beat": 278,
           "kind": "advance",
-          "t": 2501
+          "t": 2443
         },
         {
           "beat": 279,
           "kind": "advance",
-          "t": 2661
+          "t": 2603
         },
         {
           "beat": 280,
           "kind": "advance",
-          "t": 2821
+          "t": 2763
         }
       ]
     },
@@ -1582,11 +1582,11 @@
           "beat": 276,
           "bar": 70,
           "beatInBar": 1,
-          "t": 2065.7999999970198,
+          "t": 2017.2000000029802,
           "kind": "seek",
           "seek": "1",
           "missed": "0",
-          "text": "#7第 70 小节 · 第 1 拍+2066 ms主动定位"
+          "text": "#7第 70 小节 · 第 1 拍+2017 ms主动定位"
         },
         "seekTagText": "主动定位"
       }
@@ -1659,8 +1659,8 @@
       "detail": {
         "bad": [],
         "range": {
-          "maxLate": 18.2,
-          "maxEarly": 5.8
+          "maxLate": 14.6,
+          "maxEarly": 4.3
         }
       }
     },
@@ -1722,21 +1722,21 @@
             "beat": 64,
             "bar": 17,
             "b": 1,
-            "t": 960.0000000000009,
+            "t": 960,
             "kind": "advance"
           },
           {
             "beat": 65,
             "bar": 17,
             "b": 2,
-            "t": 1199.9999999999995,
+            "t": 1199.9999999999989,
             "kind": "advance"
           },
           {
             "beat": 66,
             "bar": 17,
             "b": 3,
-            "t": 1439.999999999999,
+            "t": 1439.9999999999984,
             "kind": "advance"
           }
         ],
@@ -1745,14 +1745,14 @@
             "beat": 86,
             "bar": 22,
             "b": 3,
-            "t": 6239.999999999999,
+            "t": 6240.000000000002,
             "kind": "advance"
           },
           {
             "beat": 87,
             "bar": 22,
             "b": 4,
-            "t": 6480,
+            "t": 6480.000000000001,
             "kind": "advance"
           }
         ]
@@ -1775,8 +1775,8 @@
         "beat": 64,
         "bar": 17,
         "beatInBar": 1,
-        "startAbs": 1693.000000000001,
-        "t": 960.0000000000009,
+        "startAbs": 1521,
+        "t": 960,
         "kind": "advance",
         "missed": false
       }
@@ -1789,8 +1789,8 @@
         "beat": 87,
         "bar": 22,
         "beatInBar": 4,
-        "startAbs": 7213,
-        "t": 6480,
+        "startAbs": 7041.000000000001,
+        "t": 6480.000000000001,
         "kind": "advance",
         "missed": false
       }
@@ -1806,11 +1806,11 @@
         "beat": 87,
         "bar": 22,
         "beatInBar": 4,
-        "frac": 0.11499999997516852,
+        "frac": 0.0683333333271321,
         "period": 240,
         "edition": "A",
         "targetBar": 16,
-        "originAbs": 733,
+        "originAbs": 561,
         "recordCount": 28,
         "visibleCount": 24,
         "version": 30

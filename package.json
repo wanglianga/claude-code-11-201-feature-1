@@ -9,7 +9,8 @@
     "build": "vite build --base ./ --target esnext",
     "preview": "vite preview --host 127.0.0.1 --port 4173 --strictPort",
     "typecheck": "tsc --noEmit",
-    "verify": "node scripts/verify.mjs"
+    "verify": "node scripts/verify.mjs",
+    "verify-review": "node scripts/verify-review.mjs"
   },
   "dependencies": {
     "@vitejs/plugin-react": "4.4.1",

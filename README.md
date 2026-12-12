@@ -10,6 +10,10 @@
   音高 0–11，音符几何沿用附件约定 `left = 7 + 8×index`、`top = 44 − 3×pitch`。
 - **B 谱只更正第 1、70 小节的第一音**（A：第 1 小节首音 `7`、第 70 小节首音 `10`；
   B：分别为 `9`、`0`，其余 382 小节逐音相同，已由验收脚本逐音比对）。
+- **反复段核对区（本次新增）**：按实际演奏顺序 `1–8（第一遍）→ 5–8（第二遍）→ 9–96`
+  共 100 个演奏位置翻谱核对。重练标记按“纸谱小节 + 遍次”各自独立（两遍第 5 小节不再串标），
+  键盘焦点真实进入核对区并随落点移动，谱卡按“落点前后各两张”虚拟化，
+  任一时点页面内谱卡 ≤ 24、首次完整出画后累计新装 ≤ 36。
 - 纯前端静态应用：**无后端、无登录、无测试账号**（不需要任何账号即可使用与验收）。
 
 ---
@@ -108,7 +112,64 @@ docker compose down
 
 ---
 
-## 3. 自动化验证（本题验收方式）
+## 3. 反复段核对区（本次新增）
+
+代码位于 `src/review.ts`（框架无关的 `ReviewStore` 单例与演奏顺序/驻留统计）与
+`src/ReviewZone.tsx`（核对区组件）。它修复了随题旧台（附件 scene 1）的三处缺陷。
+
+### 3.1 演奏顺序与“按次独立”的标记
+
+- 100 个演奏位置在 `REVIEW_VISITS` 中按实际顺序固定：第 1–8 小节（第 1 遍，slot 0–7）→
+  第 5–8 小节（第 2 遍，slot 8–11）→ 第 9–96 小节（slot 12–99）。两次演奏引用同一小节的
+  真实音符，但是两个互相独立的演奏位置。
+- 重练标记主键是 `` `${小节号}:${遍次}` ``（如第一遍第 5 小节 `5:1`、第二遍第 5 小节 `5:2`），
+  存入 `localStorage`（键 `rehearsal:review-marks:v1`），浏览器重开后仍在。
+  旧台按小节 id 只存一份，导致两遍第 5 小节的卡一起亮，本版不会再发生。
+
+### 3.2 键盘落点：同步结算、rAF 合帧、Enter 永不错位
+
+- 监听挂在核对区容器上，进入后用 roving tabindex 把**真实键盘焦点**放到当前谱卡
+  （`tabIndex=0` 的卡即落点，其余 `-1`）；旧台监听挂 `window`、焦点始终留在入口按钮的问题已消除。
+- 每次 `keydown` 在事件里**同步**更新逻辑落点 `reviewStore.slot` 并写一条 `ReviewOp`
+  （含 `from/to/bar/pass/wall`，Enter 还记 `markedAfter`），React 渲染经
+  `requestAnimationFrame` 合帧，一帧内多个键只提交一次：画面可以跳过中间落点，
+  但落点与标记一条不丢。因此连续按键后按 Enter，标记落在“此前已收到的全部方向/跳转键”
+  所确定的那一格，而不是画面当前停住的旧格。
+- 键位：←/→ 沿演奏顺序逐格；PageUp/PageDown 跳 16 个位置；Home/End 到首/尾；
+  越界一律收束在首尾（不会离开 0..99）；Enter 在当前演奏位置加/取消标记。
+
+### 3.3 谱卡虚拟化：驻留 ≤ 24、新装 ≤ 36
+
+- 每张卡显示真实音符（几何与主谱台一致）、纸谱小节号、遍次与该次演奏的标记；
+  可见窗口为落点**前后各两张**（半径 2），靠近首尾时有几张显示几张（首项只显示 0..2 三张）。
+- 调和用 LRU 驻留池（容量 `REVIEW_POOL_CAP = 16`）：当前窗口的卡保证驻留，
+  离开窗口的卡先隐藏保留（`hidden` 但仍在页面中，照计驻留量），池满再淘汰最久未用者；
+  淘汰后再次进入窗口按“新装”计数。实测题目完整按键脚本下：
+  **驻留峰值 16（≤24）、首次完整出画后累计新装 34（≤36，限额 36 留 2 张余量）**。
+- 驻留调和以 store 版本号为闸门、在渲染期幂等执行，父组件无关重渲染不会重复计数；
+  验收脚本另用独立 `MutationObserver` 统计 DOM 实际装入/移除/驻留峰值，与产品侧统计逐项对账。
+
+### 3.4 无障碍一致性
+
+- 每张卡是 `button`，`aria-label` 为 `纸谱第 X 小节，第 N 遍，已标记重练/未标记`，
+  当前落点带 `aria-current` 与 `data-current/data-bar/data-pass/data-marked`；
+  验收用 Playwright 原生无障碍断言（`toHaveRole/toHaveAccessibleName/toBeFocused`）确认
+  **浏览器无障碍树名称、实际焦点谱卡、store 落点指向同一次演奏**，折返与末尾回退时一起改变。
+
+### 3.5 页面验收钩子
+
+全局 API `window.__review`：`slot() / version() / visit(s) / window(s) / marks() /
+isMarked(s) / ops() / stats() / resetMarks() / resetStats() / flush()`；
+`stats()` 返回 `{ mounts, peakResident, currentResident, mountLog }`。
+DOM 锚点：`#review-open / #review-close / #review-zone[data-open] / #review-cursor
+[data-slot/data-bar/data-pass/data-marked/data-version] / #review-cards .rv-card
+[data-slot/data-bar/data-pass/data-current/data-marked][hidden]`。
+
+---
+
+## 4. 自动化验证（本题验收方式）
+
+### 4.1 排练时钟全时序验收（基线）
 
 `scripts/verify.mjs` 是零业务依赖的 Playwright 验收脚本（优先用项目内 `playwright`，
 找不到时回退到任务镜像预装的 `/opt/node-22/lib/node_modules/playwright` 与
@@ -176,9 +237,51 @@ npm run build && npm run verify
 # 或设置 PLAYWRIGHT_BROWSERS_PATH 指向已有 ms-playwright 缓存。
 ```
 
+### 4.2 反复段核对区双节奏验收（本次新增）
+
+`scripts/verify-review.mjs` 用同样的 **800×680 + 4× CPU 降速** Chromium，从空白标记开始，
+把题目固定按键脚本（4×右键 Enter → 4×右键 Enter → Home 4×右键 Enter → Home 12×右键 →
+3×PageDown → PageUp PageDown → Home → End 左键 Enter → Home，共 52 键、4 次 Enter）
+以两种节奏各真实跑一遍，并额外做一次 4ms 极限连发压力场景：
+
+```bash
+npm run build && npm run verify-review
+```
+
+- **paced（等画面更新再操作）**：每个 CDP 真实按键后等逻辑落点、DOM 当前卡、焦点与提交版本
+  全部稳定再按下一键，逐键核对每次 Enter 当场的小节/遍次/标记/音符。
+- **burst（每隔 20ms 送一次真实按键）**：52 个 CDP 按键以约 20ms 间隔顺序发出、不等画面，
+  最后统一等待；与 paced 走完全相同的落点路径与 Enter 归属。
+- **stress-4ms（压力/合帧）**：先用真实 CDP 按键以 4ms 连发 20 个右键验证快速真实输入下
+  落点精确；再在页面内**同一同步任务**派发 10 个 keydown——任务未结束 rAF 无法执行，
+  因而确定性地只产生一次渲染，直接验证“逻辑落点即时前进 10 格、画面只合帧渲染一次、
+  合帧后 Enter 与 End 长跳后 Enter 仍标记在正确演奏位置”。
+
+核对内容：逐键落点（含越界收束、PageDown 三连 12→28→44→60、折返 60→44→60、
+末尾 End→左键→Enter 落 95:1）、4 次 Enter 归属依次为
+`5:1 标记 → 5:2 标记 → 5:1 取消 → 95:1 标记`、无障碍名称/焦点/落点三方一致、
+120ms 出画时限、驻留 ≤24 与新装 ≤36（独立 MutationObserver 与 store 双路对账）、
+以及**同 profile 重开新页面后只剩 `5:2` 与 `95:1` 两个标记**。报告写入
+`verification/report-review.json`，终态截图在 `verification/artifacts/review-{paced,burst}-final.png`。
+
+### 最近一次实测结果（本容器内真实执行）
+
+- 时钟基线 `npm run verify`：**76/76 通过、退出码 0**（`verification/report.json`）。
+- 核对区 `npm run verify-review`：**86/86 通过、退出码 0**（`verification/report-review.json`）。
+  代表性实测指标（4× CPU 降速；连续 5 轮复跑无抖动）：
+
+| 指标 | paced | burst（20ms） | 判据 |
+| --- | --- | --- | --- |
+| 驻留谱卡峰值（含隐藏保留） | 16 | 16 | ≤ 24 |
+| 首次完整出画后累计新装 | 34 | 34 | ≤ 36 |
+| 最后按键到正确出画延迟 | 10.0 ms | 12.5 ms | ≤ 120 ms |
+| 52 键落点路径与 4 次 Enter 归属 | 与参考器逐键一致 | 与 paced 完全相同 | 两节奏必须一致 |
+| 重开后标记 | 仅 `5:2`、`95:1` | 仅 `5:2`、`95:1` | 两遍第 5 小节独立 |
+| 压力合帧（同步 10 键 / 真实 4ms×20） | — | 10 键只渲染 1 次、落点前进 10 格；20 键落点全对 | 跳帧不丢键 |
+
 ---
 
-## 4. 目录结构
+## 5. 目录结构
 
 ```
 .
@@ -190,22 +293,27 @@ npm run build && npm run verify
 ├── tsconfig.json / vite.config.ts
 ├── public/scores/A-frozen.json, B-frozen.json   # 题目谱源（原样复制）
 ├── src/
-│   ├── main.tsx            # 挂载 + 安装 window.__rehearsal
-│   ├── App.tsx             # 控制台、谱组、拍点、核对单、逐帧记录
+│   ├── main.tsx            # 挂载 + 安装 window.__rehearsal / window.__review
+│   ├── App.tsx             # 控制台、谱组、拍点、核对单、反复段核对区、逐帧记录
 │   ├── engine.ts           # 排练时钟/线段时序/记录/调度链/阻塞注入钩子
+│   ├── review.ts           # 核对区演奏顺序/落点/标记持久化/LRU 驻留统计/验收 API
+│   ├── ReviewZone.tsx      # 核对区：roving 焦点、rAF 合帧、虚拟化谱卡、无障碍名称
 │   ├── style.css           # 谱面几何与全部 UI 样式
 │   └── vite-env.d.ts
-├── scripts/verify.mjs      # 76 项断言的 Playwright 全时序验收
+├── scripts/
+│   ├── verify.mjs          # 76 项断言的排练时钟全时序验收
+│   └── verify-review.mjs   # 86 项断言的核对区双节奏 + 压力合帧验收
 ├── dist/                   # 已构建发布版（npm run build 可重建）
-└── verification/           # report.json、report-canonical.json、日志、截图
+└── verification/           # report.json、report-review.json、report-canonical.json、截图
 ```
 
-## 5. 交班重建清单
+## 6. 交班重建清单
 
 1. 拿到本包后在根目录执行 `npm ci`（Node ≥ 20；本任务镜像为 Node 22.14）。
 2. `npm run build` 重建 `dist/`；可用 `npm run preview` 本地核验，或
    `docker compose up --build -d` 一键发布到 `http://localhost:8080`，
    也可把 `dist/` 原样上传任意静态站点（支持子路径）。
-3. 回归验收：`npm run verify`（需 Chromium；任务镜像已自带 Playwright 与浏览器缓存，
-   脚本会自动回退到全局安装）。查看 `verification/report.json` 中
-   `failedChecks === 0` 即达标。
+3. 回归验收（需 Chromium；任务镜像已自带 Playwright 与浏览器缓存，脚本会自动回退全局安装）：
+   - `npm run verify`：看 `verification/report.json` 中 `failedChecks === 0`（76 项）；
+   - `npm run verify-review`：看 `verification/report-review.json` 中 `failedChecks === 0`（86 项）。
+   两套都为 0 即达标。无测试账号/登录，纯前端静态应用。
